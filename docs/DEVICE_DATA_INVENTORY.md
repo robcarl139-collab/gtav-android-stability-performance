@@ -91,3 +91,34 @@ Do not change the Vulkan driver or replace RPF files based on this evidence alon
 ### Next diagnostic
 
 Capture the complete startup log from process launch, including all GTAV/script-loader messages before the fatal abort, and inventory files whose names indicate scripts/logs/configuration. The prior grep was not sufficient to identify the missing native hash or offending script.
+
+
+## Script-file search and startup-log capture attempt — 2026-12-10
+
+### File search results
+
+A recursive filename search under `/sdcard/Android/data/com.gtav.hybrid/files` for `.ysc`, `.sco`, names containing "script", `.log`, `.ini`, and `.json` returned:
+
+- `game/android/audio/sfx/SCRIPT.rpf`
+- `userdata/GameRun.log`
+- `userdata/GameCrash.log`
+- `userdata/GameRunPrev.log`
+- Backup copies of those three logs under `userdata_backup_1796887545/`
+
+No standalone `.ysc` or `.sco` files were returned by this search. This does not mean scripts are absent; they may be embedded in RPF archives or stored in formats not covered by the filename filter.
+
+### Userdata directory snapshot
+
+- `GameCrash.log`: 36 KB
+- `GameRun.log`: 777 bytes
+- `GameRunPrev.log`: 818 bytes
+- `pc_settings.bin`: 1.0 KB
+- `cache/` and `shader-cache/` directories present
+
+### Full log capture attempt
+
+A command that cleared logcat, force-stopped the app, launched it via `monkey`, waited 20 seconds, dumped all log buffers to `/sdcard/Download/GTA173_STARTUP_FULL.log`, and filtered relevant lines ended with a shell/tool timeout. No resulting capture contents were provided, so the full startup log is not yet available.
+
+### Next step
+
+Read the small `GameRun.log` and `GameRunPrev.log` files first, along with the backup copies if needed. Then capture logcat in shorter stages so the shell session does not exceed its execution timeout. Avoid changing game data or graphics drivers during diagnosis.
