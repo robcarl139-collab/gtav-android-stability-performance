@@ -122,3 +122,40 @@ A command that cleared logcat, force-stopped the app, launched it via `monkey`, 
 ### Next step
 
 Read the small `GameRun.log` and `GameRunPrev.log` files first, along with the backup copies if needed. Then capture logcat in shorter stages so the shell session does not exceed its execution timeout. Avoid changing game data or graphics drivers during diagnosis.
+
+
+## Second crash reproduction and GameRun log review — 2026-12-10
+
+### Second crash
+
+A subsequent launch produced another crash at approximately 03:49:48:
+
+- Fatal message: `Attempted to execute missing NATIVE function. You should have seen errors when this script was loaded.`
+- Signal: `SIGTRAP` / `TRAP_BRKPT`.
+- Stack again identifies `InvalidNative` → `rage::scrThread::Run` → `GtaThread::Update` → `CTheScripts::Process` → `CGame::InitSession`.
+- The failure occurred about 7 seconds after the app process started.
+
+The supplied crash log does not expose a script name, missing native hash, or preceding script-loader warning. This is a limitation of the captured log, not proof that no warning was emitted elsewhere.
+
+### GameRun.log settings
+
+The current `GameRun.log` reports:
+
+- Asset set: `android`
+- External arguments: `-width=1332`, `-height=600`
+- `-androidFpsTarget=60`
+- `-textureQuality=0`
+- `-androidNoAffinity`
+- It also logs `found dt1_03_carpark at slot idx 258`.
+
+The previous and backup GameRun logs additionally contain low-graphics arguments such as `-cityDensity 0.0`, `-lodScale 0.5`, `-grassQuality 0`, `-shadowQuality 0`, `-postFX 0`, `-reflectionQuality 0`, `-SSAO 0`, `-particleQuality 0`, `-particleShadows 0`, `-tessellation 0`, `-waterQuality 0`, and `-anisotropicQualityLevel 0`. These are logged arguments, not proof that every setting was accepted by the engine.
+
+### Graphics warnings
+
+The crash log also contains Qualcomm gralloc/AHardwareBuffer warnings for 4x4 allocations and formats 56/59. They are recorded as concurrent startup warnings only. No evidence currently connects them causally to the missing-NATIVE abort.
+
+### Assessment
+
+The current evidence continues to point to a script/native resolution failure during session initialization. It does not identify the offending script or establish whether the cause is a game-data/executable mismatch, a missing native registration in the hybrid engine, or another script compatibility issue.
+
+Do not replace RPF archives or change the Vulkan driver on the basis of this log alone. The next required evidence is a short logcat capture containing the engine's script-loader output before the fatal abort.
