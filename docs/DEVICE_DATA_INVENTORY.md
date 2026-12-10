@@ -58,3 +58,36 @@ A second device command recorded the following:
 Filesystem modification times are not build identifiers. They do not prove that these archives belong to the 1.73.0 data set or that they are mismatched. The exact archive content/build identity remains unknown.
 
 The next diagnostic must inspect RPF headers/metadata and capture the process log around script loading. Do not replace the data set based on timestamps alone.
+
+
+## RPF header and crash-log inspection — 2026-12-10
+
+### Header bytes observed on device
+
+The first 64 bytes were read from `android/metadata.dat`, `common.rpf`, `androida.rpf`, `update/update.rpf`, and `update/update2.rpf`.
+
+- All four RPF archives begin with bytes `37 46 50 52` (the RPF7 magic in the file's byte order).
+- `metadata.dat` begins with `00 00 00 01 4d 45 54 41` and contains the ASCII timestamp-like string `META2015-02-06T19:40:44`.
+- The metadata string is not, by itself, a definitive game-version/build identifier.
+- These headers show recognizable RPF signatures; they do not prove archive integrity, correct pairing with APK 1.73.0, or script compatibility.
+
+### Crash details
+
+Crash report identifies:
+
+- App: `com.gtav.hybrid 1.73.0 Hybrid (1730001)`
+- Build: `1796633364`
+- Fatal message: `Attempted to execute missing NATIVE function. You should have seen errors when this script was loaded.`
+- Native stack: `InvalidNative(rage::scrThread::Info&)` → `rage::scrThread::Run(int)` → `GtaThread::Update(int)` → `rage::scrThread::UpdateAll(int)` → `CTheScripts::Process()` → `CGame::InitSession(int, bool)`.
+- Vulkan initialization logged the custom Turnip R18 A6xx driver and 182/182 entry points before the crash.
+- Some Qualcomm gralloc/AHardwareBuffer warnings appeared during startup, but the fatal abort is explicitly the missing script NATIVE, not a reported Vulkan device-lost or shader failure.
+
+### Current assessment
+
+The immediate failure is in script execution during session initialization: a script requests a native that the running engine does not resolve. A script/native registration mismatch is a leading hypothesis, potentially involving scripts packed in the game/update archives and the 1.73.0 executable. This remains a hypothesis until the offending script/native hash and script-load warnings are captured.
+
+Do not change the Vulkan driver or replace RPF files based on this evidence alone.
+
+### Next diagnostic
+
+Capture the complete startup log from process launch, including all GTAV/script-loader messages before the fatal abort, and inventory files whose names indicate scripts/logs/configuration. The prior grep was not sufficient to identify the missing native hash or offending script.
