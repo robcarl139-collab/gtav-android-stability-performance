@@ -1,0 +1,22 @@
+# Binary game/app and driver packages
+*.apk
+*.aab
+*.zip
+*.obb
+
+# Signing material and credentials
+*.jks
+*.keystore
+keystore.properties
+*password*.txt
+.env
+.env.*
+
+# Local logs and crash dumps
+*.log
+*.txt.bak
+crash-dumps/
+
+# Build output
+build/
+.gradle/
