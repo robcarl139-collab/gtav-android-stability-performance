@@ -33,6 +33,7 @@ The APK is **not attached to this repository as a downloadable release asset**. 
 5. User-reported baseline: GTA VOTM 1.61.1 perf3 with Turnip R18 is stable. The custom A6xx build can produce more FPS but has crashed. These are user test observations, not universal compatibility claims.
 
 See:
+- [Native-resolution reverse engineering](docs/RE_NATIVE_RESOLUTION.md)
 - [Test results](docs/TEST_RESULTS.md)
 - [Turnip driver comparison](docs/DRIVER_MATRIX.md)
 - [SHA-256 checksums](SHA256SUMS.txt)
