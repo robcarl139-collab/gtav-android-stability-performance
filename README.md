@@ -34,6 +34,7 @@ The APK is **not attached to this repository as a downloadable release asset**. 
 
 See:
 - [Native-resolution reverse engineering](docs/RE_NATIVE_RESOLUTION.md)
+- [Device game-data inventory](docs/DEVICE_DATA_INVENTORY.md)
 - [Test results](docs/TEST_RESULTS.md)
 - [Turnip driver comparison](docs/DRIVER_MATRIX.md)
 - [SHA-256 checksums](SHA256SUMS.txt)
