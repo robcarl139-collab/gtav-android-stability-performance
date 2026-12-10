@@ -42,3 +42,19 @@ The 31 GB figure is the whole Android/data package directory size, not a verifie
 3. Compare these fingerprints with a known-good data set before changing or replacing any files.
 
 No game files were modified or deleted during this inventory.
+
+
+## Follow-up archive listing — 2026-12-10
+
+A second device command recorded the following:
+
+- Crash log repeats the same `InvalidNative(rage::scrThread::Info&)+16` failure and the same script VM call chain.
+- The targeted grep did not expose a script-load warning or the missing 64-bit native hash before the abort.
+- All split archives `androida.rpf` through `androidw.rpf` are present.
+- `common.rpf`, `update/update.rpf`, `update/update2.rpf`, and `android/metadata.dat` are present.
+- The listed main archives have filesystem modification dates on 2026-11-20, with times ranging from 01:55 to 07:57.
+- Archive sizes range from tens of MB to approximately 1.7 GB.
+
+Filesystem modification times are not build identifiers. They do not prove that these archives belong to the 1.73.0 data set or that they are mismatched. The exact archive content/build identity remains unknown.
+
+The next diagnostic must inspect RPF headers/metadata and capture the process log around script loading. Do not replace the data set based on timestamps alone.
