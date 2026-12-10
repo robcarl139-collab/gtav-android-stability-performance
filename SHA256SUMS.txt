@@ -1,0 +1,9 @@
+SHA-256 fingerprints of the locally supplied/tested files.
+These files are not included in this repository.
+
+a303f585b7c8b073ed9811a195bab3dc95d98e6db54081616dadc953e35f7451  GTA_V_Hybrid_1.73_Perf3_FIXED.apk
+73b72fb46ae89b4299a247d18288b0addcd428a9cc0e10873058a6239f819d3c  GTA_V_Hybrid_1.73_Perf3.apk
+cd706a6599a3acfc5794439afdf5b6c17db0c7da176f5214a870aab5cf5a8a95  game_android_final.apk
+8c59bef8090571fcc9db1d5d9ca3d3172ed96b07e77622bf38c21b3b66ebf353  GtaVOTM-v4-perf3.apk
+073f0f56a375dc3f92bd63ab240e3b61e7f7c99904548d949f4565faf50e556b  Turnip-24.1.0.adpkg_R18.a6xx.zip
+de533a83eddb128cc500bebb726795b3e78469d318bbbb3ca989ddaea245aa4c  Turnip-A6xx-Otimizado.1 (1).zip
