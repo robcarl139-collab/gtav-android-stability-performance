@@ -117,3 +117,14 @@ Keep the GPU driver fixed during this investigation. The R18 driver is the stabi
 - **Confirmed:** 1.73.0 has 204 additional wrapper symbols and no removed 1.61.1 wrapper names.
 - **Unconfirmed:** external game-data version mismatch is the cause.
 - **Unknown:** exact missing native hash and script name.
+
+
+## Additional artifact fingerprints
+
+| Artifact | Build stamp | `libgtav.so` SHA-256 |
+|---|---:|---|
+| 1.61.1 perf3 | `1795376864` | `22bc703f46a79e95deb1e615296c747fcefa5e059a2030374b8af4c457fb144f` |
+| 1.73.0 source | `1796633364` | `d033400197c52d7baeafadea0097baca63786a44cd313a0068d7fda54b9ef5bf` |
+| 1.73.0 hybrid | `1796633364` | Same as 1.73.0 source |
+
+The two APKs contain no `.rpf`, `.ysc`, `.awc`, `.ydr` or `.ytd` game-data files. Their game-data files must come from external storage or another installed data package. This makes the on-device data inventory the next required check.
